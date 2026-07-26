@@ -12,6 +12,7 @@ The purpose of this project is to help companies which are engaged in financial 
 
 ## 2. Background and Business Problem
 1. Organizations operating in the financial sector struggle with comparing payment-provider reports with internal payment records. It's very time consuming and doesn't provide timely visibility into missing or inconsistent transactions. So the processes are inefficient which make companies lose profit.
+The main problems organizations face due to the unreconciled transactions are the following:
 2. Financial loses caused by discrepancies in transactions records (missing, duplicated or incorrect data)
 3. Increasing dependence on manual reconciliation and spreadsheets.
 4. Growth in operational costs proportional to transaction volume.
