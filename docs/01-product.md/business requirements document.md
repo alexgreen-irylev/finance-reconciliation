@@ -1,21 +1,20 @@
 # Business Requirements Document
-## Financial Reconciliation Platform — MVP
 
-| Field | Value |
-|---|---|
-| Status | Baselined for MVP |
-| Version | 1.1 |
-| Owner | Ivan Rylev |
-| Last updated | 2026-07-28 |
+## Financial Reconciliation Platform
+
+Terms used in this document are defined in
+[Terms and Definitions](terms-and-definitions.md).
+
+Versions are defined in git repository's tags.
 
 ## 1. Purpose
 
 This document defines the business need, scope, process, rules, and expected
 outcomes of a Financial Reconciliation Platform.
 
-The MVP is intended to demonstrate that payment records from two independent
-systems can be collected, compared consistently, and presented to a financial
-operations specialist for investigation. It is a learning product, not a production banking system.
+The MVP demonstrates that payment records from two independent systems can be
+collected, compared consistently, and presented for investigation. It is a
+learning product, not a production banking system.
 
 ## 2. Background and Business Problem
 
@@ -131,9 +130,9 @@ flowchart TB
 - Results, evidence, and resolutions are stored in one place.
 - Statistics are produced without manual calculation.
 
-## 8. MVP Reconciliation Process
+## 7. MVP Reconciliation Process
 
-### 8.1 Trigger and Inputs
+### 7.1 Trigger and Inputs
 
 Processing begins when a payment record is received from either source.
 
@@ -144,7 +143,7 @@ Every source record contains (for the MVP):
 - an amount (in RUB for MVP);
 - the time the payment occurred.
 
-### 8.2 Main Flow
+### 7.2 Main Flow
 
 1. Receive a source payment record.
 2. Validate required attributes and formats.
@@ -161,14 +160,14 @@ Every source record contains (for the MVP):
 11. Make discrepancies available to the financial operations specialist.
 12. Retain every result transition and manual resolution action.
 
-### 8.3 Completion
+### 7.3 Completion
 
 The automated comparison is complete when a result has been stored for the
 relevant records. A discrepancy workflow is complete when a specialist records
 a resolution. A later source record may cause the automated result to be
 recalculated, but the earlier result remains in the audit history.
 
-## 9. Business Requirements
+## 8. Business Requirements
 
 ### BR-001: Collect source payment records
 
@@ -246,7 +245,7 @@ business outcome.
 **Business value:** Prevents technical failures from creating financial blind
 spots.
 
-## 10. Business Rules
+## 9. Business Rules
 
 ### BRULE-001: Source-record identity
 
@@ -301,9 +300,9 @@ An accepted source record is not edited. A correction must arrive as a new,
 distinct source record. This assumption might need refinement for a production
 system.
 
-## 11. Reconciliation and Discrepancy Lifecycle
+## 10. Reconciliation and Discrepancy Lifecycle
 
-### 11.1 Reconciliation Result Statuses
+### 10.1 Reconciliation Result Statuses
 
 - `WAITING` — a valid record has no counterpart, but its deadline has not
   passed;
@@ -315,7 +314,7 @@ system.
 
 `WAITING` is an intermediate state and is not counted as a discrepancy.
 
-### 11.2 Discrepancy Status switching
+### 10.2 Discrepancy Status Switching
 
 ```mermaid
 stateDiagram-v2
@@ -334,40 +333,12 @@ history but is no longer active. If the result remains discrepant and
 invalidates a completed investigation, the discrepancy becomes `REOPENED`.
 
 
-## 15. Risks
-
-| ID | Risk | Likelihood | Impact | MVP response |
-|---|---|---|---|---|
-| RISK-001 | Real source systems may not share a reliable payment reference. | High | High | Treat the shared reference as an assumption; refine matching attributes before real integration. |
-| RISK-002 | The chosen deadline may create false missing discrepancies. | Medium | High | Measure late-arrival scenarios and keep the deadline replaceable as a deployment setting. |
-| RISK-005 | Users may not trust results they cannot explain. | Medium | High | Link results to source records, rules, transitions, and resolution history. |
-| RISK-006 | Reprocessing may create duplicate outcomes. | Medium | High | Require idempotent processing and test replay scenarios. |
-| RISK-010 | Sensitive information may be exposed in real data. | Medium | High | Define a security review before real data is allowed. |
-
-## 16. Open Questions
+## 11. Open Questions
 
 | ID | Question |
 |---|---|
-| OQ-001 | Which identifiers and fallback attributes are actually available in real source systems? |
-| OQ-002 | What reconciliation period and late-arrival deadline are acceptable to a real finance operations team? |
+| OQ-001 | Which identifiers and fallback attributes (record attributes that could be used for matching when the main identifier is unavailable) are actually available in real source systems? |
+| OQ-002 | What reconciliation period and late-arrival deadline are acceptable to a real case? |
 | OQ-003 | Which resolution categories and evidence are required by a real organization? |
 | OQ-004 | What retention period is required by legal, regulatory, and organizational policy? |
 | OQ-005 | How do real sources communicate corrections or reversals without modifying accepted history? |
-
-## 17. Glossary
-
-| Term | Definition |
-|---|---|
-| Payment | The real-world transfer of money represented by records in the source systems. |
-| Payment record | One source system's representation of a payment. |
-| Source record identifier | An identifier that uniquely identifies a record within one source system. |
-| Common payment reference | A business reference present in both sources and used to identify equivalent records. |
-| Counterpart or corresponding record | A record from the other source that represents the same payment. |
-| Reconciliation | The process of comparing source records and determining their relationship. |
-| Reconciliation period | The business time interval for which records are evaluated and statistics are grouped. |
-| Reconciliation result | The platform's current automated conclusion after applying reconciliation rules. |
-| Discrepancy | A non-matched reconciliation result that requires visibility or investigation. |
-| Repeated delivery | Receipt of the same source record more than once; it is handled idempotently and is not a business duplicate. |
-| Duplicate | Multiple distinct source records that unexpectedly represent the same payment in one source and period. |
-| Late-arriving record | A source record received after the reconciliation deadline for its payment period. |
-| Resolution | A specialist's recorded conclusion about a discrepancy; it does not alter source data. |
