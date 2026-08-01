@@ -14,7 +14,7 @@ outcomes of a Financial Reconciliation Platform.
 
 The MVP demonstrates that payment records from two independent systems can be
 collected, compared consistently, and presented for investigation. It is a
-learning product, not a production banking system.
+learning project, not a production system.
 
 ## 2. Background and Business Problem
 
@@ -55,7 +55,7 @@ problems:
 | Financial operations manager | Needs visibility into reconciliation outcomes and unresolved discrepancies. |
 | Financial operations specialist | Needs to investigate exceptions without manually comparing every payment record. |
 | Source-system owner | Needs rejected or missing source data to be visible and diagnosable. |
-| Auditor or control function | Needs to reconstruct reconciliation and resolution decisions. This is a stakeholder for the MVP, not a direct system actor. |
+| Auditor or control function | Needs to reconstruct reconciliation and resolution decisions. |
 
 
 ## 5. Current Process (As-Is)
@@ -130,7 +130,7 @@ flowchart TB
 - Results, evidence, and resolutions are stored in one place.
 - Statistics are produced without manual calculation.
 
-## 7. MVP Reconciliation Process
+## 7. Reconciliation Process
 
 ### 7.1 Trigger and Inputs
 
@@ -183,7 +183,7 @@ reconciliation.
 
 **Business value:** Prevents incorrect input from producing misleading results.
 
-### BR-003: Prevent repeated-delivery side effects
+### BR-003: Prevent repeated-delivery side effects (input receipt idempotency)
 
 Receiving the same source record more than once must not create additional
 payment records, discrepancies, or statistics.
@@ -193,7 +193,7 @@ repeated.
 
 ### BR-004: Reconcile payment records
 
-The platform must automatically apply the reconcile rules to payment records.
+The platform must automatically apply the reconcile rules to each payment record.
 
 **Business value:** Replaces routine manual comparison with a consistent
 process.

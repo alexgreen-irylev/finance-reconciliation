@@ -1,24 +1,17 @@
 # Non-Functional Requirements
 
-## Financial Reconciliation Platform — MVP
-
-These are minimum MVP quality requirements, not production banking service
-levels. Numerical values without stakeholder evidence are design targets to
-validate before a production pilot.
+These are minimum quality requirements. They don't represent production service
+levels. They are just design targets.
 
 ## 1. Reliability and Data Integrity
 
 | ID | Requirement |
 |---|---|
 | NFR-REL-001 | Every received record ends in an observable accepted, rejected, or failed-pending-retry state. |
-| NFR-REL-002 | Repeated delivery or processing does not create duplicate business data or change the correct outcome. |
-| NFR-REL-003 | The same records, rules, period, and deadline state produce the same result. |
-| NFR-REL-004 | Processing is not reported successful until enough state is persisted to continue or retry. |
-| NFR-REL-005 | Replay preserves source identity uniqueness, one current result per payment group, and result history. |
 
 ## 2. Performance and Capacity
 
-These are MVP design targets measured on a documented reference environment.
+These are design targets measured on a documented reference environment.
 
 | ID | Requirement |
 |---|---|
@@ -81,7 +74,7 @@ These are MVP design targets measured on a documented reference environment.
 | ID | Requirement |
 |---|---|
 | NFR-USA-001 | Explain a result from one detail view: type, records, values, rule, deadline, and history. |
-| NFR-USA-002 | Use terminology from [Terms and Definitions](../01-product.md/terms-and-definitions.md) in user-facing content. |
+| NFR-USA-002 | Use terminology from [Terms and Definitions](../01-product/terms-and-definitions.md) in user-facing content. |
 | NFR-USA-003 | Explain failed operations and retry options without exposing stack traces or credentials. |
 
 ## 9. Portability and Development Constraints

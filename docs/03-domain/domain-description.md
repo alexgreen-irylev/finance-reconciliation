@@ -1,9 +1,9 @@
 # Domain Description
 
-## Financial Reconciliation Platform — MVP
+## Financial Reconciliation Platform
 
 Terminology is defined in
-[Terms and Definitions](../01-product.md/terms-and-definitions.md).
+[Terms and Definitions](../01-product/terms-and-definitions.md).
 
 ## 1. Purpose and Boundary
 
