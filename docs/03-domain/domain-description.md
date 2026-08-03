@@ -1,10 +1,5 @@
 # Domain Description
 
-## Financial Reconciliation Platform
-
-Terminology is defined in
-[Terms and Definitions](../01-product/terms-and-definitions.md).
-
 ## 1. Purpose and Boundary
 
 The domain compares independent payment records and manages exceptions. It does
