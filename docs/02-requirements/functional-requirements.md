@@ -3,7 +3,7 @@
 ## Financial Reconciliation Platform
 
 This document defines system's functional requirements. Business requirements are in the
-[BRD](../01-product/business%20requirements%20document.md); terminology is
+[BRD](../01-product/business-requirements-document.md); terminology is
 in [Terms and Definitions](../01-product/terms-and-definitions.md).
 
 The MVP accepts records from PPS and OMS. Other sources are outside its scope.

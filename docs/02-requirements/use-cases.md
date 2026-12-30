@@ -515,7 +515,7 @@ business data or changing a previously correct result.
 - The last successfully stored result remains available.
 
 **Related requirements:** FR-004, FR-006, FR-020, FR-021;
-NFR-REL-001–NFR-REL-005
+NFR-REL-001–NFR-REL-002
 
 ## Acceptance Matrix (is it neccessary?)
 

@@ -13,8 +13,9 @@ This document defines the business need, scope, process, rules, and expected
 outcomes of a Financial Reconciliation Platform.
 
 The MVP demonstrates that payment records from two independent systems can be
-collected, compared consistently, and presented for investigation. It is a
-learning project, not a production system.
+collected, compared consistently, and presented for investigation.
+
+It is just a education project, not a production system.
 
 ## 2. Background and Business Problem
 

@@ -52,13 +52,13 @@ levels. They are just arbitrary design targets.
 
 | ID | Requirement |
 |---|---|
-| NFR-MNT-001 |
+| NFR-MNT-001 | Keep service boundaries, event schemas, and API contracts versioned and documented so changes can be made independently without breaking consumers. |
 
 ## 8. Usability
 
 | ID | Requirement |
 |---|---|
-| NFR-USA-001 |
+| NFR-USA-001 | Allow a specialist to locate a payment group, see its reconciliation explanation, and resolve a discrepancy using clear status labels and validation messages. |
 
 ## 9. Portability and Development Constraints (переносимость и ограничения разработки)
 
