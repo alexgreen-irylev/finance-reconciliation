@@ -1,0 +1,22 @@
+[project]
+name = "platform-common"
+version = "0.1.0"
+description = "Shared technical plumbing for Financial Reconciliation Platform services (no domain models)"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "pydantic>=2.10,<3",
+    "sqlalchemy[asyncio]>=2.0.36,<3",
+    "psycopg[binary]>=3.2,<4",
+    "aiokafka>=0.12,<1",
+    "fastapi>=0.115,<1",
+    "structlog>=24.4,<26",
+    "prometheus-client>=0.21,<1",
+    "tzdata>=2024.1",
+]
+
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/platform_common"]
