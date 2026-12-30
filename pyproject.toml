@@ -18,12 +18,20 @@ members = [
 platform-common = { workspace = true }
 record-intake = { workspace = true }
 reconciliation = { workspace = true }
+discrepancy = { workspace = true }
+reporting = { workspace = true }
+audit = { workspace = true }
+web-ui = { workspace = true }
 
 [dependency-groups]
 dev = [
     "platform-common",
     "record-intake",
     "reconciliation",
+    "discrepancy",
+    "reporting",
+    "audit",
+    "web-ui",
     "pytest>=8.3,<10",
     "pytest-asyncio>=0.25,<2",
     "httpx>=0.28,<1",
@@ -49,6 +57,10 @@ mypy_path = [
     "libs/platform_common/src",
     "services/record-intake/src",
     "services/reconciliation/src",
+    "services/discrepancy/src",
+    "services/reporting/src",
+    "services/audit/src",
+    "services/web-ui/src",
 ]
 
 [[tool.mypy.overrides]]
@@ -62,4 +74,8 @@ testpaths = [
     "libs/platform_common/tests",
     "services/record-intake/tests",
     "services/reconciliation/tests",
+    "services/discrepancy/tests",
+    "services/reporting/tests",
+    "services/audit/tests",
+    "services/web-ui/tests",
 ]
