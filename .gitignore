@@ -1,2 +1,5 @@
 # Temporary agent planning files
 tasks/
+
+# Local environment secrets
+.env
