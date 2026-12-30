@@ -2,13 +2,24 @@
 
 An incremental, agent-ready plan to build the Financial Reconciliation Platform MVP in thin, verifiable slices.
 
-## Current State (Already Done)
+## Progress Log (Append-Only)
 
-- **Product & Requirements:** `docs/01-product/`, `docs/02-requirements/`
-- **Architecture & Decisions:** `docs/03-architecture/system-design.md`, `ADR-001` through `ADR-006` (all `Accepted`)
-- **Contracts & Schemas:** `docs/04-schemas/` (`kafka-events.md`, `database-schemas.md`, `database-data-model.md`, `rest-api.md`)
-- **Local PostgreSQL:** 5 databases exist on local PostgreSQL 19.0 (`intake_db`, `reconciliation_db`, `discrepancy_db`, `reporting_db`, `audit_db`), owned by non-superuser role `frp_dev`. Table init scripts live in `infra/postgres/init/02`–`06`.
-- **Installed tools:** Python, `uv`, Docker, Git.
+> **Maintenance note for agents:** Do not rewrite earlier entries or the header. When a phase or milestone finishes, **append** a new dated entry (`YYYY-MM-DD`) with the commit hash and short bullets below.
+
+### 2026-12-27 — `d6ac4cc` (Docs, Architecture & Contracts)
+- Reorganized `docs/` numbering and updated `docs/README.md`.
+- Added `docs/03-architecture/system-design.md` and `ADR-001`–`ADR-006` (all `Accepted`).
+- Added `docs/04-schemas/` (`kafka-events.md`, `database-schemas.md`, `database-data-model.md`, `rest-api.md`) and `docs/05-delivery/development-plan.md`.
+
+### 2026-12-28 — `5c0128f` (Local PostgreSQL & Topology)
+- Created 5 databases on local PostgreSQL 19.0 (`intake_db`, `reconciliation_db`, `discrepancy_db`, `reporting_db`, `audit_db`), owned by non-superuser role `frp_dev`.
+- Added SQL init scripts in `infra/postgres/init/01`–`06`.
+- Added root `AGENTS.md`, `.env` (gitignored), and SSH alias `frp-vm` (`192.168.56.50`).
+
+### 2026-12-30 — `76b94c4` (Phase 0 & Phase 1)
+- Scaffolded `uv` monorepo workspace (`pyproject.toml`, `.python-version`, `uv.lock`, `.env.example`), service skeletons, `infra/docker-compose.yml` (Kafka KRaft + UI), and `infra/scripts/setup-vm-docker.sh`.
+- Expanded `AGENTS.md` with non-negotiable engineering rules.
+- Implemented `libs/platform_common` (envelope, validators, inbox/outbox, Kafka producer/consumer/DLT wrappers, observability, unit tests).
 
 ---
 

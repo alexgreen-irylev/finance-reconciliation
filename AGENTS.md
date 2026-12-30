@@ -35,3 +35,6 @@
    - Never log credentials, passwords, tokens, cookies, or secrets; always propagate and bind `correlation_id` across logs, HTTP headers, and Kafka events.
    - Keep secrets and local passwords exclusively in `.env` (gitignored).
 
+6. **Milestone Tracking (`docs/05-delivery/development-plan.md`):**
+   - After completing a phase or milestone, **append** a new dated entry (`### YYYY-MM-DD — \`<commit>\` (<title>)`) with brief bullets to the `Progress Log (Append-Only)` section. Do not rewrite earlier entries or update it on minor edits (avoids merge conflicts in parallel work).
+
