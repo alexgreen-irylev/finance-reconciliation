@@ -21,32 +21,110 @@ to scale independently. The trade-off is eventual consistency and additional
 delivery handling, addressed through idempotent consumers and inbox/outbox
 processing.
 
-The overall acrhitecture diagram:
+### Architecture Diagram (C4 Container View)
 
 ```mermaid
-flowchart LR
-    PPS[Payment Provider System] --> K[(Kafka)]
-    OMS[Order Management System] --> K
+flowchart TB
+    PPS["PPS<br/>[External System]<br/>Payment Provider"]
+    OMS["OMS<br/>[External System]<br/>Order Management"]
+    USER["Specialist / Operator<br/>[Person]"]
 
-    K --> INTAKE[Record Intake Service]
-    INTAKE --> K
-    K --> RECON[Reconciliation Service]
-    RECON --> K
-    K --> DISC[Discrepancy Service]
-    DISC --> K
-    K --> REPORT[Reporting Service]
-    K --> AUDIT[Audit Service]
+    subgraph FRP["Financial Reconciliation Platform"]
+        UI["Web UI<br/>[FastAPI + Jinja2 + HTMX]"]
+        GW["API Gateway<br/>[Nginx Reverse Proxy]"]
+        KAFKA[("Apache Kafka<br/>[KRaft Broker / 7 Topics]")]
 
-    USER[Financial operations specialist] -->|HTTPS| UI[Web UI]
-    UI --> API[API Gateway]
-    API --> REPORT
-    API --> DISC
+        INTAKE["Record Intake Service<br/>[Python / FastAPI / aiokafka]"]
+        RECON["Reconciliation Service<br/>[Python / FastAPI / aiokafka]"]
+        DISC["Discrepancy Service<br/>[Python / FastAPI / aiokafka]"]
+        REPORT["Reporting Service<br/>[Python / FastAPI / aiokafka]"]
+        AUDIT["Audit Service<br/>[Python / aiokafka]"]
 
-    INTAKE --- IDB[(Intake DB)]
-    RECON --- RDB[(Reconciliation DB)]
-    DISC --- DDB[(Discrepancy DB)]
-    REPORT --- RPDB[(Reporting DB)]
-    AUDIT --- ADB[(Audit DB)]
+        IDB[("intake_db<br/>[PostgreSQL]")]
+        RDB[("reconciliation_db<br/>[PostgreSQL]")]
+        DDB[("discrepancy_db<br/>[PostgreSQL]")]
+        RPDB[("reporting_db<br/>[PostgreSQL]")]
+        ADB[("audit_db<br/>[PostgreSQL]")]
+    end
+
+    USER -->|"HTTPS"| GW
+    GW -->|"HTTP"| UI
+    GW -->|"GET stats/lists/details"| REPORT
+    GW -->|"POST investigations/resolutions"| DISC
+    GW -->|"POST retries (Operator)"| RECON
+
+    PPS -->|"source-payment-records"| KAFKA
+    OMS -->|"source-payment-records"| KAFKA
+    KAFKA -->|"record-intake-outcomes"| PPS
+    KAFKA -->|"record-intake-outcomes"| OMS
+
+    KAFKA <-->|"JSON events"| INTAKE
+    KAFKA <-->|"JSON events"| RECON
+    KAFKA <-->|"JSON events"| DISC
+    KAFKA -->|"JSON events"| REPORT
+    KAFKA -->|"all events"| AUDIT
+
+    INTAKE ---|"SQL"| IDB
+    RECON ---|"SQL"| RDB
+    DISC ---|"SQL"| DDB
+    REPORT ---|"SQL"| RPDB
+    AUDIT ---|"SQL"| ADB
+```
+
+### End-to-End Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    actor Sources as PPS / OMS
+    participant Kafka
+    participant Intake
+    participant Recon as Reconciliation
+    participant Disc as Discrepancy
+    participant Report as Reporting
+    participant Audit
+    actor User as Specialist / Operator
+    participant GW as UI & Gateway
+
+    Note over Sources,Kafka: 1. Source Record Intake
+    Sources->>Kafka: source-payment-records
+    Kafka->>Intake: consume record
+    Intake->>Intake: validate & derive period<br/>tx(intake_db): inbox + outcome (+ accepted & outbox)
+    Intake->>Kafka: record-intake-outcomes
+    Intake->>Kafka: accepted-source-records (key: ref|period)
+    Kafka-->>Sources: intake outcome
+
+    Note over Kafka,Recon: 2. Reconciliation (+ scheduled deadline worker)
+    Kafka->>Recon: accepted-source-records
+    Recon->>Recon: tx(reconciliation_db): inbox + evaluate + history & outbox
+    Recon->>Kafka: reconciliation-results (key: ref|period)
+
+    Note over Kafka,Disc: 3. Discrepancy Handling
+    Kafka->>Disc: reconciliation-results
+    Disc->>Disc: tx(discrepancy_db): inbox + open/reopen/historical & outbox
+    Disc->>Kafka: discrepancy-events (key: ref|period)
+
+    Note over Kafka,Audit: 4. Read Model & Audit
+    Kafka->>Report: all events -> tx(reporting_db): versioned upsert
+    Kafka->>Audit: all events -> append-only insert (audit_db)
+
+    Note over User,GW: 5. HTTPS Queries, Resolution & Retry
+    User->>GW: view stats / list / detail
+    GW->>Report: GET /api/v1/periods, /reconciliation-results
+    Report-->>User: JSON response (via GW)
+
+    User->>GW: investigate / resolve discrepancy
+    GW->>Disc: POST /api/v1/discrepancies/{id}/...
+    Disc->>Disc: tx: optimistic lock + update + outbox
+    Disc->>Kafka: discrepancy-events
+    Disc-->>User: updated status (via GW)
+
+    opt Failed work (Operator)
+        User->>GW: retry failed work
+        GW->>Recon: POST /api/v1/reconciliation/retries/{id}
+        Recon->>Recon: tx: lock failed_work + rerun + outbox
+        Recon->>Kafka: processing-events
+        Recon-->>User: retry result (via GW)
+    end
 ```
 
 ## 2. Components

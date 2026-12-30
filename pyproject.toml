@@ -16,10 +16,14 @@ members = [
 
 [tool.uv.sources]
 platform-common = { workspace = true }
+record-intake = { workspace = true }
+reconciliation = { workspace = true }
 
 [dependency-groups]
 dev = [
     "platform-common",
+    "record-intake",
+    "reconciliation",
     "pytest>=8.3,<10",
     "pytest-asyncio>=0.25,<2",
     "httpx>=0.28,<1",
@@ -41,7 +45,11 @@ plugins = ["pydantic.mypy"]
 warn_return_any = true
 warn_unused_ignores = true
 explicit_package_bases = true
-mypy_path = ["libs/platform_common/src"]
+mypy_path = [
+    "libs/platform_common/src",
+    "services/record-intake/src",
+    "services/reconciliation/src",
+]
 
 [[tool.mypy.overrides]]
 module = ["aiokafka", "aiokafka.*"]
@@ -49,4 +57,9 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
-testpaths = ["libs/platform_common/tests"]
+asyncio_default_fixture_loop_scope = "function"
+testpaths = [
+    "libs/platform_common/tests",
+    "services/record-intake/tests",
+    "services/reconciliation/tests",
+]

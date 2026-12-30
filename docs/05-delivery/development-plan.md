@@ -21,6 +21,12 @@ An incremental, agent-ready plan to build the Financial Reconciliation Platform 
 - Expanded `AGENTS.md` with non-negotiable engineering rules.
 - Implemented `libs/platform_common` (envelope, validators, inbox/outbox, Kafka producer/consumer/DLT wrappers, observability, unit tests).
 
+### 2026-12-30 — `(uncommitted)` (Phase 2: Record Intake + Reconciliation)
+- Implemented `services/record-intake` (`domain/validation.py` with Moscow period derivation & canonical SHA-256 hash, `infrastructure/` SQLAlchemy Core tables & repository, `application/processor.py` single-transaction inbox+state+outbox processor, FastAPI lifespan + health/metrics) with 18 unit & real-Postgres integration tests.
+- Implemented `services/reconciliation` (pure `domain/evaluator.py`, `DeadlineWorker`, `ReconciliationService`, DLT + `failed_work` recovery, JWT/RBAC `POST /api/v1/reconciliation/retries/{failed_work_id}`, `OutboxPublisher` in `main.py`) with 11 unit & real-Postgres integration tests.
+- Added and verified `tests/e2e/smoke_slice1.py` end-to-end against live Kafka (`192.168.56.50:9092`) and PostgreSQL 19 (`SMOKE_OK`).
+- Ran independent `code-reviewer` audit and fixed all 3 High/Medium findings (`OutboxPublisher` wired in `reconciliation/main.py`, `DltPublisher(producer)` in `smoke_slice1.py`, `clear_correlation_id()` in `finally` in `reconciliation/api/routes.py`).
+
 ---
 
 ## Delivery Strategy: Slice First, Then Parallelize
